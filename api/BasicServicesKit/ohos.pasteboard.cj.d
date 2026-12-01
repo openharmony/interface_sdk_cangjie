@@ -340,49 +340,52 @@ public class PasteDataProperty {
 ]
 public class PasteDataRecord {
     /**
-     * HTML content, must conform to standard HTML format. Modifications to this attribute are ineffective.
+     * Default type of PasteDataRecord.
      */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.MiscServices.Pasteboard"
-    ]
-    public mut prop htmlText: String
+     @!APILevel[
+         since: "26.1.0",
+         syscap: "SystemCapability.MiscServices.Pasteboard"
+     ]
+     public prop mimeType: String
 
     /**
-     * Default type of PasteDataRecord. Modifications to this attribute are ineffective.
+     * Adds PasteData of an extra type to **PasteDataRecord**. The type added using this method is not the default
+     * type of **Record**. You can only use the **getData** API to read the corresponding data.
+     *
+     * @param { String } mimeType - Type of extra data. The value can be a predefined MIME type, such as HTML,
+     *     Want, plain text, URI, or PixelMap, or a custom type. The value cannot exceed 1024 bytes.
+     * @param { PasteDataValueType } value - Content of extra data.
      */
     @!APILevel[
         since: "26.1.0",
         syscap: "SystemCapability.MiscServices.Pasteboard"
     ]
-    public mut prop mimeType: String
+    public func addEntry(mimeType: String, value: PasteDataValueType): Unit
 
     /**
-     * Plain text. Modifications to this attribute are ineffective.
+     * Obtains all types of the data in the PasteDataRecord.
+     *
+     * @returns { Array<String> } All types of the data in the PasteDataRecord.
      */
     @!APILevel[
         since: "26.1.0",
         syscap: "SystemCapability.MiscServices.Pasteboard"
     ]
-    public mut prop plainText: String
+    public func getTypes(): Array<String>
 
     /**
-     * URI content, must conform to standard URI format. Modifications to this attribute are ineffective.
+     * Obtains data of the specified type from **PasteDataRecord**.
+     *
+     * @param { String } mimeType - Type of PasteData, which cannot exceed 1024 bytes.
+     * @param { AsyncCallback<PasteDataValueType> } callback - Callback used to return the data of the specified
+     *     type in **PasteDataRecord**. If **PasteDataRecord** contains data of multiple types, the data of the
+     *     non-default type can be obtained only through this API.
      */
     @!APILevel[
         since: "26.1.0",
         syscap: "SystemCapability.MiscServices.Pasteboard"
     ]
-    public mut prop uri: String
-
-    /**
-     * PixelMap content. Modifications to this attribute are ineffective.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.MiscServices.Pasteboard"
-    ]
-    public mut prop pixelMap: PixelMap
+    public func getData(mimeType: String, callback: AsyncCallback<PasteDataValueType>): Unit
 }
 
 /**
