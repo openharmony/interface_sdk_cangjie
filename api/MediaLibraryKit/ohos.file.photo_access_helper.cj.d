@@ -18,6 +18,7 @@
 package ohos.file.photo_access_helper
 
 import ohos.app.ability.ui_ability.*
+import ohos.business_exception.AsyncCallback
 import ohos.callback_invoke.*
 import ohos.data.data_share_predicates.*
 import ohos.labels.*
@@ -990,8 +991,8 @@ public class FetchOptions {
     /**
      * Create fetchOptions instance.
      *
-     * @param {Array<String>} fetchColumns - indicates the members to query.
-     * @param {DataSharePredicates} predicates - indicates specify the fetch criteria.
+     * @param { Array<String> } fetchColumns - indicates the members to query.
+     * @param { DataSharePredicates } predicates - indicates specify the fetch criteria.
      */
     @!APILevel[
         since: "22",
@@ -2386,4 +2387,321 @@ public class PhotoAsset {
         workerthread: true
     ]
     public func getThumbnail(size!: ?Size = Size(256, 256)): PixelMap
+}
+
+/**
+ * Defines the basic options for selecting media files from Gallery.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public open class BaseSelectOptions {
+    /**
+     * Available media file types. **IMAGE_VIDEO_TYPE** is used by default.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop mimeType: ?PhotoViewMimeTypes
+
+    /**
+     * Maximum number of media files that can be selected. The maximum value is **500**, and the default value is
+     * **50**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop maxSelectNumber: ?Int32
+
+    /**
+     * Whether the image is searchable. **true** if searchable, **false** otherwise.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isSearchSupported: ?Bool
+
+    /**
+     * Whether photo taking is supported. **true** if supported, **false** otherwise.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isPhotoTakingSupported: ?Bool
+
+    /**
+     * Image recommendation parameters.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop recommendationOptions: ?RecommendationOptions
+
+    /**
+     * URI of the preselected image.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop preselectedUris: ?Array<String>
+
+    /**
+     * Whether to enable full image preview if a single image is selected. **true** to enable, **false** otherwise. The
+     * default value is **true**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isPreviewForSingleSelectionSupported: ?Bool
+}
+
+/**
+ * Defines additional options for selecting media assets from Gallery. It inherits from **BaseSelectOptions**. It is
+ * used to start the picker of the corresponding user ID space.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public class PhotoSelectOptions <: BaseSelectOptions {
+    /**
+     * Whether the image can be edited. **true** if editable, **false** otherwise.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isEditSupported: ?Bool
+
+    /**
+     * Whether to display the button for selecting the original image. **true** to display, **false** otherwise. The
+     * default value is **false**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isOriginalSupported: ?Bool
+
+    /**
+     * Name of the child window.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop subWindowName: ?String
+
+    /**
+     * PhotoSelectOptions constructor.
+     *
+     * @param { ?PhotoViewMimeTypes } [mimeType] - Available media file types. **IMAGE_VIDEO_TYPE** is used by default.
+     * @param { ?Int32 } [maxSelectNumber] - Maximum number of media files that can be selected. The maximum value is
+     *     **500**, and the default value is **50**.
+     * @param { ?Bool } [isSearchSupported] - Whether the image is searchable.
+     * @param { ?Bool } [isPhotoTakingSupported] - Whether photo taking is supported.
+     * @param { ?RecommendationOptions } [recommendationOptions] - Image recommendation parameters.
+     * @param { ?Array<String> } [preselectedUris] - URI of the preselected image.
+     * @param { ?Bool } [isPreviewForSingleSelectionSupported] - Whether to enable full image preview if a single image
+     *     is selected.
+     * @param { ?Bool } [isEditSupported] - Whether the image can be edited.
+     * @param { ?Bool } [isOriginalSupported] - Whether to display the button for selecting the original image.
+     * @param { ?String } [subWindowName] - Name of the child window.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public init(
+        mimeType!: ?PhotoViewMimeTypes = None,
+        maxSelectNumber!: ?Int32 = None,
+        isSearchSupported!: ?Bool = None,
+        isPhotoTakingSupported!: ?Bool = None,
+        recommendationOptions!: ?RecommendationOptions = None,
+        preselectedUris!: ?Array<String> = None,
+        isPreviewForSingleSelectionSupported!: ?Bool = None,
+        isEditSupported!: ?Bool = None,
+        isOriginalSupported!: ?Bool = None,
+        subWindowName!: ?String = None
+    )
+}
+
+/**
+ * Defines the image recommendation options. The image recommendation feature depends on the image data analysis
+ * capability, which varies with devices.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public class RecommendationOptions {
+    /**
+     * Type of the recommended image.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop recommendationType: ?RecommendationType
+
+    /**
+     * Text based on which images are recommended. If both **recommendationType** and **textContextInfo** are set,
+     * **textContextInfo** takes precedence over **recommendationType**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop textContextInfo: ?TextContextInfo
+
+    /**
+     * RecommendationOptions constructor.
+     *
+     * @param { ?RecommendationType } [recommendationType] - Type of the recommended image.
+     * @param { ?TextContextInfo } [textContextInfo] - Text based on which images are recommended. If both
+     *     **recommendationType** and **textContextInfo** are set, **textContextInfo** takes precedence over
+     *     **recommendationType**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public init(
+        recommendationType!: ?RecommendationType = None,
+        textContextInfo!: ?TextContextInfo = None
+    )
+}
+
+/**
+ * Represents the text information about the recommended images.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public class TextContextInfo {
+    /**
+     * Text based on which images are recommended. The text cannot exceed 250 characters. The default value is an empty
+     * string.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop text: ?String
+
+    /**
+     * TextContextInfo constructor.
+     *
+     * @param { ?String } [text] - Text based on which images are recommended. The text cannot exceed 250 characters.
+     *     The default value is an empty string.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public init(text!: ?String = None)
+}
+
+/**
+ * Defines information about the images or videos selected.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public class PhotoSelectResult {
+    /**
+     * URIs of the media files selected.
+     *
+     * This URI array can be used only by calling the **photoAccessHelper.getAssets** API through temporary
+     * authorization. For details, see Using a Media File URI.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop photoUris: Array<String>
+
+    /**
+     * Whether the selected media file is the original image. **true** if yes, **false** otherwise. The default value is
+     * **false**.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public mut prop isOriginalPhoto: Bool
+}
+
+/**
+ * PhotoViewPicker provides APIs for the user to select images and videos. Before using the APIs of PhotoViewPicker,
+ * you need to create a PhotoViewPicker instance.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+]
+public class PhotoViewPicker {
+    /**
+     * A constructor used to create a PhotoViewPicker.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core"
+    ]
+    public init()
+
+    /**
+     * Starts a **photoPicker** page for the user to select one or more images or videos. This API uses an asynchronous
+     * callback to return the result. You can pass in **PhotoSelectOptions** to specify the media file type and the
+     * maximum number of files to select.
+     *
+     * **NOTE**
+     *
+     * **photoUris** in the PhotoSelectResult object returned by this API has permanent authorization and can be used
+     * only by calling the **photoAccessHelper.getAssets** API through temporary authorization.
+     *
+     * @param { PhotoSelectOptions } option - Options for selecting images or videos.
+     * @param { AsyncCallback<PhotoSelectResult> } callback - Callback used to return information about the images
+     *     or videos selected.
+     * @throws { BusinessException } 13900042 - Unknown error
+     * @throws { BusinessException } 23800151 - Scene parameters validate failed, possible causes: 1. An illegal
+     *     enumeration value was passed to PhotoSelectOptions.globalMovingPhotoState. Only MOVING_PHOTO_ENABLED and
+     *     MOVING_PHOTO_DISABLED are supported for configuration.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core",
+        throwexception: true
+    ]
+    public func select(option: PhotoSelectOptions, callback: AsyncCallback<PhotoSelectResult>): Unit
+
+    /**
+     * Starts a **photoPicker** page for the user to select one or more images or videos. This API uses an asynchronous
+     * callback to return the result.
+     *
+     * **NOTE**
+     *
+     * **photoUris** in the PhotoSelectResult object returned by this API has permanent authorization and can be used
+     * only by calling the **photoAccessHelper.getAssets** API through temporary authorization.
+     *
+     * @param { AsyncCallback<PhotoSelectResult> } callback - Callback used to return information about the images
+     *     or videos selected.
+     * @throws { BusinessException } 13900042 - Unknown error
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.FileManagement.PhotoAccessHelper.Core",
+        throwexception: true
+    ]
+    public func select(callback: AsyncCallback<PhotoSelectResult>): Unit
 }
