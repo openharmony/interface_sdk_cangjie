@@ -845,17 +845,13 @@ public func getPrimarySlotId(callback: AsyncCallback<Int32>): Unit
  *     - **1**: card slot 2.
  * @returns { NetworkRadioTech } RAT used in the CS and PS domains. The CS domain refers to the Circuit Switched
  *     domain, and the PS domain refers to the Packet Switched domain.
- * @throws { BusinessException } 201 - Permission denied.
- * @throws { BusinessException } 8300001 - Invalid parameter value.
- * @throws { BusinessException } 8300002 - Operation failed. Cannot connect to service.
- * @throws { BusinessException } 8300003 - System internal error.
- * @throws { BusinessException } 8300999 - Unknown error code.
+ *     If the slot ID is invalid or either query fails (including permission denial), both fields are
+ *     RadioTechnology.RadioTechnologyUnknown. These query failures do not throw BusinessException.
  */
 @!APILevel[
     since: "26.1.0",
     permission: "ohos.permission.GET_NETWORK_INFO",
-    syscap: "SystemCapability.Telephony.CoreService",
-    throwexception: true
+    syscap: "SystemCapability.Telephony.CoreService"
 ]
 public func getRadioTechSync(slotId: Int32): NetworkRadioTech
 
