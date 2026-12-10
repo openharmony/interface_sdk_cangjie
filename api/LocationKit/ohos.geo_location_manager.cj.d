@@ -1889,7 +1889,6 @@ public func onSatelliteStatusChange(callback: Callback1Argument<SatelliteStatusI
  * @throws { BusinessException } 801 - Capability not supported. Failed to call
  *     ${geoLocationManager.offSatelliteStatusChange} due to limited device capabilities.
  * @throws { BusinessException } 3301000 - The location service is unavailable.
- * @throws { BusinessException } 3301100 - The location switch is off.
  */
 @!APILevel[
     since: "26.1.0",
@@ -1927,7 +1926,6 @@ public func onNmeaMessage(callback: Callback1Argument<String>): Unit
  * @throws { BusinessException } 801 - Capability not supported. Failed to call
  *     ${geoLocationManager.offNmeaMessage} due to limited device capabilities.
  * @throws { BusinessException } 3301000 - The location service is unavailable.
- * @throws { BusinessException } 3301100 - The location switch is off.
  */
 @!APILevel[
     since: "26.1.0",
